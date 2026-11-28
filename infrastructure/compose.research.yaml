@@ -1,0 +1,19 @@
+# Optional development dependencies; not an integrated distributed deployment.
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v25.1.6
+    command: redpanda start --smp 1 --memory 1G --overprovisioned --node-id 0 --check=false --kafka-addr 0.0.0.0:9092 --advertise-kafka-addr localhost:19092
+    ports: ["127.0.0.1:19092:9092"]
+    mem_limit: 2g
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    mem_limit: 256m
+  postgres:
+    image: timescale/timescaledb-ha:pg17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a database password}
+      POSTGRES_DB: neuralcity
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["./postgres.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+    mem_limit: 2g

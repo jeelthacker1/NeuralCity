@@ -1,0 +1,373 @@
+1. NeuralCity — AI-powered urban intelligence platform
+An intelligent application that monitors city infrastructure, detects traffic congestion, predicts future problems and recommends solutions using machine learning.
+
+Instead of simply displaying data, the system should learn from historical patterns, process live video and sensor data, simulate possible interventions and explain its recommendations.
+Major features
+- Real-time vehicle and pedestrian detection.
+- Traffic congestion forecasting for the next 15, 30 and 60 minutes.
+- Road damage and pothole detection.
+- Accident and unusual traffic event detection.
+- Adaptive traffic signal simulation.
+- Emergency vehicle route optimization.
+- Air pollution forecasting.
+- Interactive 3D city digital twin.
+- Machine learning model monitoring and retraining.
+- Explainable AI predictions.
+- Live data processing and historical analytics.
+- Infrastructure health monitoring.
+Complete Codex prompt
+:::writing{variant="document" id="81521"}
+# NeuralCity — Production-Grade AI Urban Intelligence Platform
+
+Act as a principal software architect, senior machine learning engineer, computer vision specialist, DevOps engineer, cybersecurity engineer and UI/UX designer.
+
+Build a complete, production-oriented, scalable, open-source smart city intelligence platform named **NeuralCity**.
+
+The project must demonstrate advanced machine learning, computer vision, distributed systems, time-series forecasting, geospatial processing, optimization and real-time data engineering.
+
+Do not build a superficial demonstration, static dashboard, incomplete prototype or application that only calls external AI APIs.
+
+## 1. Technology stack
+
+Use the following technologies, selecting mutually compatible stable versions:
+
+- Frontend: Next.js, TypeScript, Tailwind CSS and shadcn/ui.
+- Backend: Python and FastAPI.
+- Machine learning: PyTorch, Scikit-learn, XGBoost.
+- Computer vision: OpenCV and a suitable YOLO-family object detection model with compatible licensing.
+- Object tracking: ByteTrack or equivalent.
+- Time-series forecasting: LSTM, Temporal Fusion Transformer and statistical baselines.
+- Geospatial processing: PostgreSQL, PostGIS, GeoPandas and H3.
+- Time-series storage: TimescaleDB.
+- Streaming: Apache Kafka or Redpanda.
+- Background tasks: Celery and Redis.
+- Model lifecycle: MLflow and DVC.
+- Maps: MapLibre GL.
+- Visualization: Apache ECharts, deck.gl and Three.js.
+- Optimization: Google OR-Tools.
+- Simulation: SUMO traffic simulator.
+- Infrastructure: Docker Compose, Kubernetes and Terraform deployment examples.
+- Monitoring: Prometheus, Grafana and OpenTelemetry.
+- CI/CD: GitHub Actions.
+
+Document all architectural decisions and trade-offs.
+
+## 2. Computer vision engine
+
+Implement a complete video-processing pipeline supporting:
+
+- Uploaded videos.
+- Webcam feeds.
+- Authorized RTSP camera streams.
+- Recorded traffic datasets.
+- Simulated live video streams.
+- Multiple concurrent camera sources.
+- Dynamic frame sampling.
+- GPU acceleration with CPU fallback.
+- Automatic reconnection.
+- Stream health monitoring.
+- Backpressure and bounded queues.
+
+Implement object detection and tracking for cars, buses, trucks, motorcycles, bicycles and pedestrians.
+
+Calculate vehicle counts, estimated speeds where camera calibration permits, traffic density, lane occupancy, queue lengths and movement directions.
+
+Implement configurable detection zones, virtual counting lines and intersection boundaries.
+
+Develop a separate road damage detection model capable of identifying potholes and road cracks.
+
+Provide genuine model training, validation, inference and benchmarking pipelines.
+
+Do not perform facial recognition or license plate identification. Blur identifiable faces and license plates before persistent storage or display where appropriate.
+
+## 3. Predictive machine learning
+
+Create machine learning pipelines for:
+
+- Traffic congestion forecasting.
+- Traffic volume prediction.
+- Air quality forecasting.
+- Infrastructure deterioration prediction when sufficient longitudinal data exists.
+- Anomalous traffic pattern detection.
+- Emergency event candidate detection.
+
+Support predictions for multiple time horizons.
+
+Implement:
+
+- Feature engineering.
+- Missing data handling.
+- Data normalization.
+- Data leakage prevention.
+- Temporal train-validation-test splits.
+- Hyperparameter optimization.
+- Cross-validation appropriate for time-series data.
+- Model comparison.
+- Prediction confidence intervals.
+- Feature importance and SHAP explanations.
+- Data drift detection.
+- Model performance degradation alerts.
+- Automated retraining with approval before production promotion.
+- Model versioning and rollback.
+
+Evaluate models using appropriate metrics, including MAE, RMSE, F1-score, precision, recall, mAP and inference latency.
+
+Compare advanced models against simple baselines.
+
+Never fabricate accuracy values or benchmark results.
+
+## 4. Intelligent traffic optimization
+
+Integrate SUMO to create a realistic traffic simulation environment.
+
+Implement:
+
+- Road network import.
+- Vehicle generation.
+- Rush-hour traffic scenarios.
+- Road closure scenarios.
+- Emergency vehicle scenarios.
+- Weather-related traffic conditions.
+- Adaptive signal control.
+- Fixed-time traffic signal baseline.
+- Reinforcement learning traffic signal controller.
+- Traffic route optimization.
+- Multi-intersection coordination.
+
+Use PPO or another justified reinforcement learning algorithm.
+
+Design rewards around waiting time, queue length, throughput and fairness between road users.
+
+Compare optimization results against conventional traffic signal systems.
+
+All traffic signal changes must remain inside the simulation. Do not connect to or control real public infrastructure.
+
+## 5. Interactive digital twin
+
+Build an interactive 2D and 3D city representation.
+
+Include:
+
+- Road networks.
+- Moving simulated vehicles.
+- Traffic congestion heatmaps.
+- Camera locations.
+- Infrastructure damage markers.
+- Air pollution overlays.
+- Historical playback.
+- Time-based visualization.
+- Geographic filtering.
+- Interactive intersection inspection.
+- Side-by-side comparison of simulation scenarios.
+
+Support WebGL acceleration, map clustering, viewport-based loading and level-of-detail rendering.
+
+## 6. Real-time data engineering
+
+Build a streaming architecture capable of processing large volumes of events.
+
+Include:
+
+- Kafka topics and partitioning.
+- Schema validation.
+- Event versioning.
+- Consumer groups.
+- Idempotent processing.
+- Duplicate event detection.
+- Retry policies.
+- Dead-letter queues.
+- Event replay.
+- Batch processing.
+- Stream processing.
+- Data retention policies.
+- Connection pooling.
+- Database indexing.
+- Time-series partitioning.
+- Caching.
+- Horizontal scaling.
+
+Provide load-testing profiles targeting 1,000, 10,000 and 100,000 simulated sensor sources.
+
+Report measured throughput, resource consumption and latency. Do not claim untested scalability.
+
+## 7. Public datasets and data generation
+
+Evaluate appropriate datasets such as:
+
+- BDD100K.
+- UA-DETRAC.
+- METR-LA.
+- PEMS-BAY.
+- Road Damage Dataset RDD2022.
+- OpenStreetMap.
+- Public air quality datasets.
+
+Verify dataset licenses, availability and suitability before integration.
+
+Provide automated download scripts where permitted, dataset checksums, preprocessing scripts and documentation.
+
+Include a deterministic synthetic data generator so the complete application can run without downloading large datasets.
+
+Clearly label synthetic data.
+
+## 8. Application features
+
+Create a professional application with the following pages:
+
+- City overview.
+- Live traffic monitoring.
+- Camera management.
+- Traffic prediction.
+- Infrastructure monitoring.
+- Air quality analytics.
+- Incident management.
+- Digital twin.
+- Scenario simulation.
+- Model training center.
+- Model comparison.
+- Model performance monitoring.
+- Historical analytics.
+- Report generation.
+- System administration.
+- Audit logs.
+- System health.
+
+Implement search, advanced filters, saved views, configurable alerts, notification preferences and CSV, JSON and PDF exports.
+
+Use responsive layouts, dark and light themes, skeleton loaders, accessible charts, meaningful error messages and keyboard navigation.
+
+## 9. Security
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Administrator, analyst, operator and viewer roles.
+- Password hashing using Argon2id.
+- Secure session handling.
+- Input validation.
+- Rate limiting.
+- API authorization.
+- Audit logging.
+- Secure file uploads.
+- Protection against SQL injection, XSS, CSRF and SSRF.
+- Secret management.
+- Dependency vulnerability scanning.
+- Container security scanning.
+- Data encryption in transit and appropriate encryption at rest.
+- Configurable data retention.
+
+Do not hardcode credentials or expose private camera streams.
+
+Create a threat model and document security limitations.
+
+## 10. Performance and scalability
+
+Implement separate services for:
+
+- API gateway or ingress.
+- Authentication.
+- Video ingestion.
+- Computer vision inference.
+- Event processing.
+- Forecasting.
+- Simulation.
+- Reporting.
+- Notifications.
+- Model management.
+
+Avoid unnecessary distributed-system complexity where a simpler design is more reliable.
+
+Implement graceful shutdown, health checks, circuit breakers, connection recovery, structured logging and resource limits.
+
+Provide lightweight local, GPU-enabled and distributed deployment configurations.
+
+## 11. Testing
+
+Implement:
+
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- API contract tests.
+- Database migration tests.
+- Machine learning regression tests.
+- Data validation tests.
+- Security tests.
+- Load tests using Locust or k6.
+- Failure recovery tests.
+- Stream interruption tests.
+- Model inference benchmarks.
+
+Test realistic edge cases, including corrupted videos, malformed events, unavailable services and missing sensor data.
+
+## 12. Repository structure
+
+Organize the repository into:
+
+- apps/web
+- services/api
+- services/vision
+- services/forecasting
+- services/streaming
+- services/simulation
+- services/notifications
+- packages/shared
+- ml/training
+- ml/evaluation
+- ml/models
+- datasets
+- infrastructure
+- monitoring
+- tests
+- scripts
+- docs
+
+Maintain clear service boundaries and reproducible development environments.
+
+## 13. Documentation
+
+Create:
+
+- Professional README.
+- System architecture diagrams.
+- Data flow diagrams.
+- Database ER diagram.
+- API documentation.
+- Installation guide.
+- Dataset documentation.
+- Model cards.
+- Experiment reports.
+- Benchmark reports.
+- Security documentation.
+- Deployment documentation.
+- User manual.
+- Troubleshooting guide.
+- Architecture decision records.
+- Research limitations and future work.
+- Screenshots and demonstration recording instructions.
+- Software bill of materials.
+- Appropriate open-source license.
+
+## 14. Development and delivery rules
+
+First inspect the existing repository and hardware limitations.
+
+Create an implementation roadmap and maintain a PROJECT_STATUS.md file.
+
+Implement the project in verified phases. After each phase, run relevant tests and resolve errors before continuing.
+
+Do not leave core features as TODOs, mocked endpoints, static charts or non-functional buttons.
+
+Use synthetic data only where explicitly labeled.
+
+Provide a single documented command to launch the local application.
+
+Ensure a complete local workflow can run on CPU without paid APIs or cloud subscriptions. Provide optional GPU acceleration for advanced workloads.
+
+Never claim that an unimplemented or untested feature is working.
+
+At completion, run the complete test suite and provide an honest implementation report covering completed features, measured performance, remaining limitations and exact launch instructions.
+
+The final product should demonstrate the engineering and research capabilities expected from a strong computer science or artificial intelligence master's applicant.
+:::

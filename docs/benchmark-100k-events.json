@@ -1,0 +1,41 @@
+{
+  "events": 100000,
+  "seconds": 4.278597399999853,
+  "events_per_second": 23372.14527358976,
+  "batch_size": 1000,
+  "batch_latency_p50_ms": 27.395699999942735,
+  "batch_latency_p95_ms": 129.30779999987863,
+  "rss_mb": 125.65234375,
+  "cpu_seconds": 1.875,
+  "scope": "single-process SQLite ingestion, 12 synthetic sensors; not concurrent source capacity",
+  "training_seconds": 0.2845868000001701,
+  "forecast_metrics": {
+    "15": {
+      "mae": 7.909119306611022,
+      "rmse": 9.717435032619958,
+      "baseline_mae": 8.228662790697674,
+      "alpha": 10,
+      "test_samples": 172,
+      "interval_radius": 13.860248266805575
+    },
+    "30": {
+      "mae": 9.708796036301004,
+      "rmse": 12.09116862213057,
+      "baseline_mae": 10.40421052631579,
+      "alpha": 1,
+      "test_samples": 171,
+      "interval_radius": 18.119014961659282
+    },
+    "60": {
+      "mae": 13.694293334698335,
+      "rmse": 16.71897182822647,
+      "baseline_mae": 16.888764705882352,
+      "alpha": 1,
+      "test_samples": 170,
+      "interval_radius": 24.795451008469183
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.3",
+  "logical_cpus": 8
+}

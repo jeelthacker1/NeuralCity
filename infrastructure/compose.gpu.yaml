@@ -1,0 +1,10 @@
+# Overlay for a separately supplied CUDA-compatible image and model weights.
+services:
+  api:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

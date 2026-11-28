@@ -1,0 +1,49 @@
+# Reference single-replica local-mode API. Build/push your own image first.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neuralcity-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: neuralcity-api}
+  template:
+    metadata:
+      labels: {app: neuralcity-api}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000}
+      containers:
+        - name: api
+          image: neuralcity-api:0.1.0
+          ports: [{containerPort: 8000}]
+          env:
+            - name: NEURALCITY_SETUP_TOKEN
+              valueFrom:
+                secretKeyRef: {name: neuralcity-secrets, key: setup-token}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "2", memory: 2Gi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+          readinessProbe:
+            httpGet: {path: /api/health, port: 8000}
+          livenessProbe:
+            httpGet: {path: /api/health, port: 8000}
+          volumeMounts: [{name: data, mountPath: /app/runtime}]
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: neuralcity-data}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: neuralcity-data}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 5Gi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: neuralcity-api}
+spec:
+  selector: {app: neuralcity-api}
+  ports: [{port: 8000, targetPort: 8000}]
