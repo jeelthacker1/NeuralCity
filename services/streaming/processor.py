@@ -38,7 +38,13 @@ def replay():
 
     result = dict(accepted=0, duplicates=0, rejected=0)
     for item in rows("SELECT * FROM dead_letters ORDER BY id LIMIT 1000"):
-        stats = ingest([json.loads(item["payload"])])
+        try:
+            payload = json.loads(item["payload"])
+            SensorEvent.model_validate(payload)
+        except (ValidationError, TypeError, ValueError):
+            result["rejected"] += 1
+            continue
+        stats = ingest([payload])
         for key in result:
             result[key] += stats[key]
         if not stats["rejected"]:

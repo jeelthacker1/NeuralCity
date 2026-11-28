@@ -7,7 +7,7 @@ The complete original brief is retained in REQUIREMENTS_ORIGINAL.txt. REQUIREMEN
 ## Verified delivery
 
 - Next.js production build and TypeScript checks pass.
-- 13 backend tests pass: authentication/Argon2id, CSRF/origin, RBAC, ingestion/deduplication/DLQ, simulation/routing determinism, training/promotion, incident/export workflows, repeatable migrations, preferences/cameras, invalid uploads, generated-video tracking and API/logout contracts.
+- 14 backend tests pass: authentication/Argon2id, CSRF/origin, RBAC, ingestion/deduplication/DLQ, simulation/routing determinism, training/promotion, incident/export workflows, repeatable migrations, preferences/cameras, invalid uploads, generated-video tracking and API/logout contracts.
 - One browser E2E scenario passes: setup/login, dashboard, simulation, training, incidents, CSV download, all workspace sections and mobile overflow check.
 - Desktop/mobile screenshots rendered and visually inspected.
 - LSTM (10 epochs) and XGBoost training actually executed on CPU; measured reports included.
@@ -40,7 +40,7 @@ The complete original brief is retained in REQUIREMENTS_ORIGINAL.txt. REQUIREMEN
 2. Forecasting, simulation, registry and operational workflows — implemented within the above scope.
 3. Console and digital twin — implemented and browser-tested.
 4. Research experiments, adapters and documentation — supplied; verification differs by component as shown.
-5. Public GitHub delivery — publish source and evidence; keep runtime state/secrets excluded.
+5. Public GitHub delivery — completed at https://github.com/jeelthacker1/NeuralCity; runtime state and secrets excluded.
 6. Remaining production/research capabilities — explicitly open, not completed by this release.
 
 ## Launch

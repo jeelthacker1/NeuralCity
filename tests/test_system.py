@@ -188,3 +188,11 @@ def test_logout_and_contract(admin):
     assert "/api/simulate" in spec["paths"]
     assert admin.post("/api/auth/logout").status_code == 200
     assert admin.get("/api/overview").status_code == 401
+
+
+def test_invalid_replay_does_not_multiply_dead_letters(admin):
+    ingest([{'malformed': True}])
+    before = rows('SELECT COUNT(*) n FROM dead_letters')[0]['n']
+    for _ in range(3):
+        assert admin.post('/api/admin/replay').json()['rejected'] == before
+    assert rows('SELECT COUNT(*) n FROM dead_letters')[0]['n'] == before
